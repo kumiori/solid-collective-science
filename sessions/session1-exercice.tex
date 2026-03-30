@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+\begin{document}
+\Huge {\textbf{Approches Variationnelles en Plasticité}}
+\normalsize
+\section*{Exercice - Cours 2}
+
+
+On considère un {volume élémentaire} (i.e. en {dimension finie}), pour la formulation d'un problème {variationnel} d'evolution de plasticité. On note $\varepsilon$ la déformation totale, $p$ la déformation plastique et $D$ une variable interne scalaire, tenant compte de l'histoire du matériau.
+
+\begin{enumerate}
+    \item \textbf{Essai à contrainte contrôlée.} On considère l'énergie
+          \[
+              W(\varepsilon,p,D)
+              = \frac{1}{2} A(\varepsilon-p)\cdot(\varepsilon-p) + D - \sigma_t\cdot \varepsilon,
+          \]
+          où $A$ est un opérateur symétrique défini positif, et où la charge est donnée sous la forme d'une contrainte imposée $t \mapsto \sigma_t$.
+
+          En faisant varier les variables $\varepsilon$, $p$ et $D$, établir les conditions de stabilité du système, puis écrire et discuter le bilan d'énergie associé à l'évolution.
+
+    \item \textbf{Effet d'une énergie interne plus générale.} On considère maintenant le modèle défini par
+          \[
+              W(\varepsilon,p,D)
+              = \frac{1}{2} A(\varepsilon-p)\cdot(\varepsilon-p) + F(D),
+          \]
+          où $F$ est une fonction suffisamment régulière et strictement croissante.
+
+          Discuter l'interprétation mécanique de ce modèle.
+
+          Étudier ensuite les conditions de stabilité suivant que la fonction $F$ est convexe ou non convexe.
+\end{enumerate}
+
+\end{document}

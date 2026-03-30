@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+% remove paragraph indentation 
+\setlength\parindent{0pt} 
+
+\title{Solid Collective Scientific - Working Session Notes\\
+\large Session 1: Variational Plasticity: The Stability Of The Plastic Element
+}
+\author{compiled by ALB}
+\date{\today}
+% add abstract
+
+
+\begin{document}
+\maketitle
+\begin{abstract}
+    These notes collect discussion from the first session. Topic is variational plasticity (about which the participants are attending a short lecture series, by J.-J. Marigo). We focus on stability.
+\end{abstract}
+\section*{Participants}
+Marco, Sajjad, Mihai, Anthony, Giovanni, Eleonora, Andrea, Andrés
+
+\section{Dissipation along paths and role of $H_K$}
+
+We recalled that the dissipation between two states $p_0$ and $p_1$ is given by
+\[
+    \int_0^1 H_K(\dot p(t))\,dt.
+\]
+
+Using the definition of the support function
+\[
+    H_K(q)=\sup_{\sigma\in K} \sigma:q,
+\]
+integrating in time, we can take the infimum over all paths on the left hand side,
+and the supremum over all stresses on the right hand side, to obtain
+\[
+    \int_0^1 H_K(\dot p(t))dt \ge \sup_{\sigma\in K} \int_0^1 \sigma: \dot p(t) dt = \sup_{\sigma\in K} \sigma:(p_1-p_0)=H_K(p_1-p_0).
+\]
+
+The affine path $p(t)=p_0+t(p_1-p_0)$ achieves equality.
+
+\paragraph{Conclusion}
+The infimum over all paths is attained by the straight path.
+
+\section{Stability under stress control}
+
+We consider
+\[
+    W(\varepsilon,p,D)=\frac12 A(\varepsilon-p):(\varepsilon-p)+D-\bar\sigma:\varepsilon.
+\]
+
+Let $\sigma = A(\varepsilon-p)$.
+
+\subsection{Perturbations}
+\[
+    \varepsilon^* = \varepsilon + h\eta, \quad p^* = p + h q, \quad D^* = D + h H_K(q).
+\]
+where the latter relation comes from taking into account the inf-dissipation along the (straight) path and the 1-homogeneity of $H_K$.
+\subsection{Expansion}
+\[
+    W(y^*)-W(y) = -\sigma:q + H_K(q) + \frac{h}{2}Aq:q + o(h).
+\]
+
+\subsection{First-order condition}
+Using both $h>0$ and $h<0$:
+\[
+    \sigma:q = H_K(q) \quad \forall q.
+\]
+
+Hence
+\[
+    \sigma \in K, \quad \bar\sigma = \sigma.
+\]
+
+\subsection{Second-order condition}
+\[
+    \frac12 A q:q > 0.
+\]
+
+\paragraph{Conclusion}
+The state is always stable.
+
+\section{Generalised model with internal variable}
+
+\[
+    W(\varepsilon,p,D)=\frac12 A(\varepsilon-p):(\varepsilon-p)+F(D),
+\]
+with $F$ strictly increasing.
+
+\subsection*{Proposition}
+If $F$ is strictly increasing, then minimizing $F(D)$ over admissible paths is equivalent to minimizing $D$.
+
+\paragraph{Proof (sketch)}
+Strict monotonicity preserves order, hence minimisers coincide.
+
+\section{Stability under strain control}
+
+\subsection{Expansion}
+\[
+    0 \le -\sigma:q + F'(D)H_K(q)
+    + \frac{h}{2}Aq:q
+    + \frac{h}{2}F''(D)H_K(q)^2
+    + o(h).
+\]
+
+\subsection{First-order condition}
+\[
+    \sigma:q \le F'(D)H_K(q) \quad \forall q.
+\]
+
+Hence
+\[
+    \sigma \in F'(D)K.
+\]
+
+\paragraph{Interpretation}
+The admissible stress domain evolves with $D$.
+
+\section{Second-order condition}
+
+Restrict to critical directions
+\[
+    \sigma:q = F'(D)H_K(q).
+\]
+
+Then
+\[
+    A q:q + F''(D)H_K(q)^2 \ge 0.
+\]
+
+Equivalently
+\[
+    - F''(D) \frac{H_K(q)^2}{A q:q} \le 1 \quad \forall q.
+\]
+There exists a threshold $\bar D$ beyond which the state becomes unstable.
+Also,
+\[
+    - \frac{F''(D)}{F'(D)^2} \frac{(\sigma : q)^2}{A q:q} \le 1 \quad \forall q.
+\]
+using the first-order condition again.
+\section{Scalar example}
+
+Let
+\[
+    K=[-\tau_c,\tau_c], \quad H_K(q)=\tau_c |q|, \quad F(D)=D+\frac{1}{2}\alpha D^2.
+\]
+
+Then
+\[
+    F'(D)=1+\alpha D, \quad F''(D)=\alpha.
+\]
+
+First order:
+\[
+    |\sigma| \le (1+\alpha D)\tau_c.
+\]
+
+Second order:
+\[
+    A q^2 + \alpha \tau_c^2 q^2 \ge 0,
+\]
+
+so
+\[
+    A + \alpha \tau_c^2 \ge 0.
+\]
+
+\paragraph{Conclusion}
+If $\alpha<0$ (softening), stability may be lost.
+The volume element is stable as long as $\alpha \ge -{A}/{\tau_c^2}$,  unstable if $\alpha < -{A}/{\tau_c^2}$.
+
+
+\section{Interpretation}
+
+\begin{itemize}
+    \item $F''>0$: hardening (stabilising)
+    \item $F''=0$: perfect plasticity
+    \item $F''<0$: softening (conditional instability)
+\end{itemize}
+
+\section{Next steps}
+
+\begin{itemize}
+    \item Finite-dimensional von Mises model with softening
+    \item 1D scalar model with explicit computations
+    \item Shared notebook for numerical exploration
+          % \item Support from the lab in kind ()
+\end{itemize}
+
+
+We clarified the role of the support function, first-order conditions, and the emergence of second-order stability mechanisms in softening models. It was fun and enriching to work together, looking forward to the next session. With \emph{croissants} (and/or \emph{pains au chocolat}).
+
+\end{document}
