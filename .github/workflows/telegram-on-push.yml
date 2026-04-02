@@ -22,8 +22,7 @@ jobs:
               run: |
                   SHORT_SHA="${SHA::7}"
 
-                  TEXT="📌 ${REPO}
-                  🌿 ${REF_NAME}
+                  TEXT="
                   👤 ${ACTOR}
                   💬 ${COMMIT_MSG}
 
@@ -31,4 +30,8 @@ jobs:
 
                           curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
                               -d chat_id="${TELEGRAM_CHAT_ID}" \
+                              -d disable_web_page_preview=true \
                               --data-urlencode text="${TEXT}"
+
+#   📌 ${REPO}
+# 🌿 ${REF_NAME}
