@@ -1,1 +1,13 @@
 **.DS_Store
+**.log
+**.out
+**.fls
+**.synctex.gz
+**.aux
+**.toc
+**.lof
+**.lot
+**.nav
+**.snm
+**.vrb
+**.fdb_latexmk

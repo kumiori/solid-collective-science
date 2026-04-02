@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+% remove paragraph indentation 
+\setlength\parindent{0pt} 
+
+\title{Solid Collective Scientific - Working Session Notes\\
+\large Session 1: Variational Plasticity: Plastic Drills
+}
+\author{compiled by ALB}
+\date{\today}
+% add abstract
+\newcommand{\Sym}{\mathrm{Sym}}
+% \newcommand{\Sym_0}{\mathrm{Sym}_0}
+\newcommand{\dev}{\mathrm{dev}}
+\begin{document}
+\maketitle
+\begin{abstract}
+    These are self-proposed exercises from the first session. Topic is variational plasticity.
+\end{abstract}
+\emph{\textbf{Disclaimer:} this is training material, there may be errors floating around.}
+% \section*{Participants}
+% Marco, Sajjad, Mihai, Anthony, Giovanni, Eleonora, Andrea, Andrés
+\paragraph{Problem 1: Finite-dimensional elastoplastic volume element with von Mises softening.}
+Let $\varepsilon \in \Sym(d)$ be the prescribed total strain, decomposed as
+\[
+    \varepsilon = e + p,
+\]
+where $e \in \Sym(d)$ is the elastic strain and $p \in \Sym_0(d)$ is the plastic strain.
+Here,
+\[
+    \Sym(d) = \{ A \in \mathbb{R}^{d\times d} \;:\; A = A^\top \}
+\]
+is the space of symmetric tensors, and \[
+    \Sym_0(d) = \{ A \in \Sym(d) \;:\; \operatorname{tr}(A)=0 \}
+\]
+is the subspace of deviatoric tensors, or equivalently, the subspace of symmetric, trace-free tensors.
+Let $D \in \mathbb{R}^+$ be an internal softening variable. The stored energy is
+\[
+    \mathcal E(\varepsilon,p,D)
+    =
+    \frac12 (\varepsilon-p):\mathbb C(\varepsilon-p)
+    + F(D),
+\]
+with $\mathbb C$ the elasticity tensor and $F$ a softening potential. The von Mises-type admissible set is described through the yield function
+\[
+    f(\sigma,D)=|\dev \sigma|- \bigl(\sigma_c-\kappa(D)\bigr)\le 0,
+    \qquad
+    \sigma=\mathbb C(\varepsilon-p),
+\]
+where $\sigma_c>0$ is the initial yield stress and $\kappa(D)$ models softening.
+Without softening $\kappa \equiv 0$ and the convex set is the fixed von Mises cylinder. With softening: $\kappa(D)$ increases with $D$ and the admissible elastic domain shrinks.
+The evolution is constrained by the dissipation mechanism associated with this yield surface, together with the irreversibility of the internal variables.
+
+\textbf{The goal} is to formulate and study stability and energy balance for quasi-static evolutions.
+\paragraph{Problem 2: One-dimensional continuum with softening plasticity.}
+Let $\Omega=(0,L)$ and let $u:\Omega\mapsto\mathbb R$ be the displacement field, with infinitesimal strain
+\[
+    \varepsilon(u)=u'.
+\]
+Assume the additive decomposition
+\[
+    u' = e + p,
+\]
+where $e:\Omega\mapsto\mathbb R$ is the elastic strain and $p:\Omega\mapsto\mathbb R$ the plastic strain. Let $D:\Omega\mapsto\mathbb R^+$ be a softening variable. The total energy reads
+\[
+    \mathcal E(t,\varepsilon,p,D)
+    =
+    \int_0^L \left[
+        \frac12 E\,(u'-p)^2 + F(D)
+        \right]\,dx
+    -
+    \langle \ell(t),u\rangle,
+\]
+where $E>0$ is the elastic modulus and $\ell(t)$ denotes the loading.
+% The local yield condition is of the form
+% \[
+%     |\sigma(x)| \le \sigma_c-\kappa(D(x)),
+%     \qquad
+%     \sigma = E(u'-p),
+% \]
+% supplemented by an appropriate dissipation law and irreversibility constraint. 
+
+\textbf{The objective} is to analyse the quasi-static evolution, with particular emphasis on the formulation of stability and energy balance.
+
+\paragraph{Problem 3: How to implement this numerically?} Open ended question. Feel free to push your ideas/notebooks with your thoughts on this, on the shared repository \href{https://github.com/kumiori/solid-collective-science}{solid-collective-science}.
+
+\vspace{3em}
+
+\bigskip
+
+Down the line, we may understand how loss of convexity induced by softening affects admissibility, bifurcation, stability, and the possible onset of localisation or discontinuous transitions (jump behaviour).
+
+
+\end{document}
