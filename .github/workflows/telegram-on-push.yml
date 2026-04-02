@@ -17,6 +17,8 @@ jobs:
                   ACTOR: ${{ github.actor }}
                   SHA: ${{ github.sha }}
                   EVENT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+                  COMMIT_MSG: ${{ github.event.head_commit.message }}
+                  URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
               run: |
                   SHORT_SHA="${SHA::7}"
 
