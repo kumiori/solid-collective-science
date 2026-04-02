@@ -1,0 +1,32 @@
+name: Telegram on push
+
+on:
+    push:
+        branches:
+            - main
+jobs:
+    notify:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Send Telegram message
+              env:
+                  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+                  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+                  REPO: ${{ github.repository }}
+                  REF_NAME: ${{ github.ref_name }}
+                  ACTOR: ${{ github.actor }}
+                  SHA: ${{ github.sha }}
+                  EVENT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+              run: |
+                  SHORT_SHA="${SHA::7}"
+
+                  TEXT="📌 ${REPO}
+                  🌿 ${REF_NAME}
+                  👤 ${ACTOR}
+                  💬 ${COMMIT_MSG}
+
+                  🔗 ${URL}"
+
+                          curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+                              -d chat_id="${TELEGRAM_CHAT_ID}" \
+                              --data-urlencode text="${TEXT}"
