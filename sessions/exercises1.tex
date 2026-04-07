@@ -46,12 +46,13 @@ Let $D \in \mathbb{R}^+$ be an internal softening variable. The stored energy is
 \]
 with $\mathbb C$ the elasticity tensor and $F$ a softening potential. The von Mises-type admissible set is described through the yield function
 \[
-    f(\sigma,D)=|\dev \sigma|- \bigl(\sigma_c-\kappa(D)\bigr)\le 0,
+    f(\sigma,D)=\frac{3}{2}\|\dev \sigma\|- \bigl(\sigma_c-\kappa(D)\bigr)\le 0,
     \qquad
     \sigma=\mathbb C(\varepsilon-p),
 \]
-where $\sigma_c>0$ is the initial yield stress and $\kappa(D)$ models softening.
-Without softening $\kappa \equiv 0$ and the convex set is the fixed von Mises cylinder. With softening: $\kappa(D)$ increases with $D$ and the admissible elastic domain shrinks.
+where $\sigma_c>0$ is the initial yield stress and $\kappa(D)$ models softening, with the deviatoric part of the stress defined as $\dev \sigma = \sigma - \frac{1}{d} \operatorname{tr}(\sigma) I_d$ for any $\sigma \in \Sym(d)$,
+and $I_d$ is the $d$-dimensional identity matrix.
+Without softening $\kappa = 0$ and the convex set is the fixed von Mises cylinder. With softening: $\kappa(D)$ increases with $D$ and the admissible elastic domain shrinks.
 The evolution is constrained by the dissipation mechanism associated with this yield surface, together with the irreversibility of the internal variables.
 
 \textbf{The goal} is to formulate and study stability and energy balance for quasi-static evolutions.
